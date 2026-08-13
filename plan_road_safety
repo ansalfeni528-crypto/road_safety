@@ -1,0 +1,134 @@
+# Implementation Plan: DRIVEWISE Behaviour-Change System
+
+DRIVEWISE is a comprehensive, mobile-responsive web application and behaviour-change system designed for 18–25-year-olds in college communities. It shifts the social norm of young drivers from risk-taking to positive safety identity using peer influence, smart nudges, gamification, squad accountability, and social recognition.
+
+## System Architecture & Feature Breakdown
+
+```
+DRIVEWISE Web Platform
+├── 🚦 1. Live Trip Simulator & Telemetry Engine
+│   ├── Pre-trip readiness check (Helmet + Phone status)
+│   ├── Live GPS/Speed telemetry simulation & zone alerts
+│   ├── Instant Smart Nudges with Web Audio sound effects
+│   └── SafeTrip completion modal & instant score + points calculation
+│
+├── 🛡️ 2. SafeDrive Score & Pattern Analytics
+│   ├── 0-100 Score ring visualizer
+│   ├── 6 Core safety metrics breakdown
+│   └── Positive reinforcement logs ("8 safe trips this week 🎉")
+│
+├── 🏆 3. Gamification & Rewards Marketplace
+│   ├── Points balance & earn rules tracker
+│   ├── Non-cash campus & partner rewards catalog
+│   └── Interactive redemption modal with digital QR pass generation
+│
+├── 👥 4. Departmental & Inter-College Peer Challenges
+│   ├── Departmental Leaderboard (CSE vs ECE vs Mech vs Civil) based on % safe trips
+│   ├── Inter-College competition view
+│   └── Encouragement & peer booster tools
+│
+├── 🎯 5. Friend Accountability Squads
+│   ├── 3-5 Friend squads with collective weekly trip goals
+│   ├── Soft notification reminders ("3 safe trips away from goal!")
+│   └── High-five encouragement tool
+│
+├── 🔥 6. Safety Streak & Habit Builder
+│   ├── 1 → 3 → 7 → 30 day milestone progression
+│   ├── Non-punitive soft reset mechanism ("Streak reset. Start again today.")
+│   └── Milestone celebration triggers
+│
+├── 🥇 7. College Recognition & Digital Notice Board
+│   ├── Safe Driver of the Month, Safest Dept, Safest Campus, Most Improved Driver
+│   └── Live Campus Digital Notice Board widget simulator
+│
+├── 🧠 8. COM-B Behaviour-Change Explorer
+│   ├── Capability, Opportunity, Motivation → Target Behavior mapping matrix
+│   └── Interactive behavioral nudges walkthrough
+│
+├── 📊 9. 12-Week Pilot Plan & Measurement Framework
+│   ├── Phase 1 to Phase 4 pilot timeline tracker
+│   └── Interactive KPI comparison charts (Before Pilot vs Target vs Current)
+│
+└── 🌍 10. Multi-Campus Scalability & Admin Portal
+    ├── Campus tenant switcher (University A / Tech College B)
+    ├── Local high-risk geofence zone creator
+    └── Custom local reward partner manager
+```
+
+---
+
+## User Review Required
+
+> [!IMPORTANT]
+> - The application will be built as a self-contained, zero-dependency modern SPA (HTML5, Vanilla CSS3 with glassmorphism design system, ES Modules, and HTML5 Canvas interactive charts).
+> - It includes audio synthesized nudges (using the Web Audio API) so users can hear real audio cues during trip simulation.
+> - A built-in Python HTTP server (`python -m http.server 8080`) will be used to host and test the application cleanly on Windows.
+
+---
+
+## Proposed File Changes
+
+### Front-End Application Architecture
+
+#### [NEW] [index.html](file:///c:/Users/ANSAL/FENI/OneDrive/Desktop/road_safety/index.html)
+- Main HTML structure featuring a responsive mobile-app container & desktop dashboard layout.
+- Tab bar navigation: `Trip Drive`, `Score & Streaks`, `Rewards`, `Leaderboards & Squads`, `Recognition`, `COM-B & Pilot KPIs`, `Campus Admin`.
+- Overlay modals for Smart Nudges, Live Driving Telemetry, QR Ticket Redemption, and Squad High-Five.
+
+#### [NEW] [css/styles.css](file:///c:/Users/ANSAL/FENI/OneDrive/Desktop/road_safety/css/styles.css)
+- Sleek dark-mode design system with neon safety accents (`#10B981` Emerald, `#06B6D4` Cyber Teal, `#8B5CF6` Electric Violet, `#F59E0B` Amber).
+- Custom utility classes, glassmorphism cards (`backdrop-filter: blur`), smooth CSS animations for nudges, score rings, progress bars, and floating badges.
+- Mobile viewport simulator frame option for authentic mobile experience.
+
+#### [NEW] [js/audio.js](file:///c:/Users/ANSAL/FENI/OneDrive/Desktop/road_safety/js/audio.js)
+- Web Audio API synthesizer for pre-trip chimes, speed warnings, nudge alerts, safe trip completion fanfares, and point increment sound effects.
+
+#### [NEW] [js/state.js](file:///c:/Users/ANSAL/FENI/OneDrive/Desktop/road_safety/js/state.js)
+- Centralized reactive application state (user score, streaks, points, trip history, squad progress, department rankings, pilot KPIs, current campus tenant, active rewards).
+- LocalStorage persistence and reset-to-demo data capability.
+
+#### [NEW] [js/tripSimulator.js](file:///c:/Users/ANSAL/FENI/OneDrive/Desktop/road_safety/js/tripSimulator.js)
+- Real-time trip simulation engine:
+  - Interactive controls: Start Trip, Helmet Toggle, Phone Pickup, Speed Up/Down, Emergency Brake.
+  - Dynamic telemetry update (Speed, G-force, Distraction timer, Zone hazard).
+  - Smart Nudges trigger engine displaying contextual pop-ups.
+  - End Trip calculation: updates SafeDrive score, awards points, updates streaks and squad goals.
+
+#### [NEW] [js/gamification.js](file:///c:/Users/ANSAL/FENI/OneDrive/Desktop/road_safety/js/gamification.js)
+- Points calculation (+10 helmet, +10 phone-free, +10 safe speed, +50 7-day streak, +200 safe month).
+- Rewards Marketplace grid & filtered views (Campus perks, Discounts, Event passes).
+- QR code digital voucher rendering in modal with redemption history.
+
+#### [NEW] [js/social.js](file:///c:/Users/ANSAL/FENI/OneDrive/Desktop/road_safety/js/social.js)
+- Departmental Leaderboard renderer (CSE 91%, ECE 87%, Mech 83%).
+- Inter-college competition mode.
+- Friend Squad Goal tracker with positive reinforcement tools.
+- Digital Notice Board honor roll simulator.
+
+#### [NEW] [js/analytics.js](file:///c:/Users/ANSAL/FENI/OneDrive/Desktop/road_safety/js/analytics.js)
+- Interactive HTML5 Canvas KPI bar chart rendering (Helmet compliance, Phone-free, Safe speed, Streaks, Repeat unsafe, Participation).
+- 12-Week Pilot Plan interactive timeline viewer (Phase 1 Baseline -> Phase 4 Evaluation).
+- Interactive COM-B Model matrix (Capability, Opportunity, Motivation breakdown).
+
+#### [NEW] [js/admin.js](file:///c:/Users/ANSAL/FENI/OneDrive/Desktop/road_safety/js/admin.js)
+- Multi-campus tenant manager (switch active college, edit name, local language, local geofenced high-risk zones, partner rewards).
+
+#### [NEW] [js/app.js](file:///c:/Users/ANSAL/FENI/OneDrive/Desktop/road_safety/js/app.js)
+- Main orchestrator script linking UI tabs, modal controllers, state updates, toast notifications, and event listeners.
+
+---
+
+## Verification Plan
+
+### Automated & Server Verification
+- Launch Python HTTP server (`python -m http.server 8080`) in workspace.
+- Check HTTP status codes for all assets (`index.html`, `css/styles.css`, `js/*.js`).
+
+### Manual Browser Verification
+- Use `browser_subagent` to test the Web UI:
+  1. Navigate through all 7 primary dashboard tabs (`Trip Drive`, `Score & Streaks`, `Rewards`, `Leaderboard & Squads`, `Recognition`, `COM-B & KPIs`, `Campus Admin`).
+  2. Launch a Live Trip simulation, trigger a helmet warning, pick up phone, enter high-risk speed zone, observe smart nudges, complete trip, and verify points + streak updates.
+  3. Redeem a reward item, view generated QR pass.
+  4. Send squad encouragement high-five.
+  5. Toggle campus tenant in Admin panel.
+  6. Record a browser session video artifact demonstrating the full experience.

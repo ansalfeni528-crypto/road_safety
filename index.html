@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRIVEWISE — Make Safe Driving the New Cool</title>
+  <meta name="description" content="A mobile-based behavior-change platform connected with college communities turning safe driving into a social habit among 18-25 year olds.">
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- App Header & Navigation Bar -->
+  <header class="header">
+    <div class="brand-container">
+      <div class="logo-badge">
+        <i class="fa-solid fa-shield-halved" style="color:#ffffff;"></i>
+      </div>
+      <div>
+        <div class="brand-title">DRIVEWISE</div>
+        <div class="brand-tagline">Make Safe Driving the New Cool 🚦</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="campus-select-btn" onclick="document.querySelector('[data-tab=tabAdmin]').click()">
+        <i class="fa-solid fa-graduation-cap" style="color:var(--cyber-teal);"></i>
+        <span id="headerCampusName">Apex University - Main Campus</span>
+        <i class="fa-solid fa-chevron-down" style="font-size:0.75rem; color:var(--text-muted);"></i>
+      </button>
+
+      <div class="user-quick-stats">
+        <div class="stat-pill score" title="SafeDrive Score">
+          <i class="fa-solid fa-gauge-high"></i> <span id="headerScore">94</span>
+        </div>
+        <div class="stat-pill streak" title="Safe Driving Streak">
+          <i class="fa-solid fa-fire"></i> <span id="headerStreak">14 Days</span>
+        </div>
+        <div class="stat-pill points" title="Reward Points">
+          <i class="fa-solid fa-coins"></i> <span id="headerPoints">1,850 PTS</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <div class="app-container">
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="tabDrive">
+        <i class="fa-solid fa-car-side"></i> Live Drive Session
+      </button>
+      <button class="nav-tab" data-tab="tabScore">
+        <i class="fa-solid fa-shield-heart"></i> Score & Streaks
+      </button>
+      <button class="nav-tab" data-tab="tabRewards">
+        <i class="fa-solid fa-gift"></i> Rewards Marketplace
+      </button>
+      <button class="nav-tab" data-tab="tabSocial">
+        <i class="fa-solid fa-users-line"></i> Departments & Squads
+      </button>
+      <button class="nav-tab" data-tab="tabRecognition">
+        <i class="fa-solid fa-trophy"></i> College Recognition
+      </button>
+      <button class="nav-tab" data-tab="tabAnalytics">
+        <i class="fa-solid fa-chart-line"></i> COM-B & Pilot KPIs
+      </button>
+      <button class="nav-tab" data-tab="tabAdmin">
+        <i class="fa-solid fa-sliders"></i> Campus Admin
+      </button>
+    </nav>
+
+    <!-- TAB 1: LIVE TRIP SIMULATOR & TELEMETRY -->
+    <div id="tabDrive" class="tab-content active">
+      <div class="simulator-container">
+        
+        <!-- Live Driving Canvas & Speedometer -->
+        <div class="trip-canvas-box">
+          <div class="road-animation" id="roadAnimation"></div>
+          
+          <div class="telemetry-header">
+            <div id="tripStatusBadge" class="trip-status-badge status-idle">
+              <i class="fa-solid fa-pause"></i> VEHICLE STANDSTILL
+            </div>
+            <div style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">
+              <i class="fa-solid fa-satellite-dish" style="color:var(--primary-emerald);"></i> GPS Telemetry Active
+            </div>
+          </div>
+
+          <!-- Smart Nudge Overlay Banner -->
+          <div id="smartNudgeOverlay" class="smart-nudge-box">
+            <div class="nudge-icon-circle">
+              <i id="nudgeIcon" class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+              <div id="nudgeTitle" class="nudge-title">Ready to Ride?</div>
+              <div id="nudgeText" class="nudge-text">Helmet on + phone away = 100% ready for a safe trip.</div>
+            </div>
+          </div>
+
+          <div class="speedometer-display">
+            <div class="speed-value" id="liveSpeedVal">0</div>
+            <div class="speed-unit">KM / H</div>
+            
+            <div id="hazardZoneBanner" class="hazard-zone-banner" style="display:none; justify-content:center;">
+              <i class="fa-solid fa-triangle-exclamation"></i> High-Risk Campus Speed Zone Detected!
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; z-index:2; background:rgba(15,23,42,0.7); padding:0.6rem 1rem; border-radius:var(--radius-md);">
+            <span style="font-size:0.8rem; color:var(--text-muted);"><i class="fa-solid fa-location-dot"></i> Zone: Main Academic Corridor</span>
+            <span style="font-size:0.8rem; color:var(--primary-emerald); font-weight:700;"><i class="fa-solid fa-circle"></i> Live Telemetry Sync</span>
+          </div>
+        </div>
+
+        <!-- Telemetry Simulator Controls -->
+        <div class="trip-controls-panel">
+          <div class="glass-card">
+            <div class="card-title"><i class="fa-solid fa-gamepad" style="color:var(--cyber-teal);"></i> Session Controls</div>
+            <div class="card-subtitle">Simulate real-world driving behavior & smart nudges</div>
+
+            <div style="display:flex; flex-direction:column; gap:0.75rem; margin-top:1rem;">
+              <button id="btnStartTrip" class="control-btn btn-start-trip" onclick="window.tripSimulator.startTrip()">
+                <i class="fa-solid fa-play"></i> Start Safe Trip
+              </button>
+              <button id="btnStopTrip" class="control-btn btn-stop-trip" style="display:none;" onclick="window.tripSimulator.stopTrip()">
+                <i class="fa-solid fa-square"></i> Complete Trip & Earn Points
+              </button>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border-color); margin:1.25rem 0;">
+
+            <div style="display:flex; flex-direction:column; gap:0.85rem;">
+              <div class="toggle-switch-card">
+                <div class="toggle-label"><i class="fa-solid fa-helmet-safety" style="color:var(--primary-emerald);"></i> Helmet Detected</div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleHelmet" checked onchange="window.tripSimulator.toggleHelmet(this.checked)">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="toggle-switch-card">
+                <div class="toggle-label"><i class="fa-solid fa-mobile-screen-button" style="color:var(--electric-purple);"></i> Pick Up Phone</div>
+                <label class="switch">
+                  <input type="checkbox" id="togglePhone" onchange="window.tripSimulator.togglePhone(this.checked)">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div style="background:rgba(30,41,59,0.6); border:1px solid var(--border-color); padding:0.85rem 1rem; border-radius:var(--radius-md);">
+                <div style="font-size:0.85rem; font-weight:600; margin-bottom:0.4rem; display:flex; justify-content:space-between;">
+                  <span>Simulate Speed Target:</span>
+                  <span id="speedTargetVal" style="color:var(--primary-emerald);">35 km/h</span>
+                </div>
+                <input type="range" min="0" max="80" value="35" style="width:100%; accent-color:var(--primary-emerald);" oninput="document.getElementById('speedTargetVal').textContent = this.value + ' km/h'; window.tripSimulator.setSpeed(parseInt(this.value));">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: SAFEDRIVE SCORE & PATTERN ANALYTICS -->
+    <div id="tabScore" class="tab-content">
+      <div class="grid-2">
+        
+        <!-- Score Wheel Card -->
+        <div class="glass-card highlight">
+          <div class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary-emerald);"></i> SafeDrive Score</div>
+          <div class="card-subtitle">Focusing on long-term safety patterns over punishment</div>
+
+          <div class="score-circle-wrapper">
+            <svg class="score-circle-svg" viewBox="0 0 160 160">
+              <circle class="score-bg-ring" cx="80" cy="80" r="70"></circle>
+              <circle class="score-progress-ring" id="scoreProgressRing" cx="80" cy="80" r="70"></circle>
+            </svg>
+            <div class="score-inner-text">
+              <div class="score-number" id="mainScoreNumber">94</div>
+              <div class="score-label">OUT OF 100</div>
+            </div>
+          </div>
+
+          <div style="text-align:center; margin-top:0.5rem;">
+            <span style="background:rgba(16,185,129,0.2); color:var(--primary-emerald); border:1px solid var(--primary-emerald); padding:0.35rem 0.9rem; border-radius:20px; font-weight:700; font-size:0.85rem;">
+              <i class="fa-solid fa-certificate"></i> EXCELLENT SAFE DRIVER
+            </span>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border-color); margin:1.25rem 0;">
+
+          <!-- 6 Core Safety Metrics -->
+          <div class="metric-bar-group">
+            <div class="metric-item">
+              <div class="metric-header">
+                <span>🪖 Helmet Compliance</span>
+                <span id="metricHelmetVal">98%</span>
+              </div>
+              <div class="metric-track"><div class="metric-fill" id="metricHelmetFill" style="width:98%;"></div></div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-header">
+                <span>📱 Phone Distraction Free</span>
+                <span id="metricPhoneVal">92%</span>
+              </div>
+              <div class="metric-track"><div class="metric-fill" id="metricPhoneFill" style="width:92%;"></div></div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-header">
+                <span>🏎️ Speed Control & Zone Compliance</span>
+                <span id="metricSpeedVal">94%</span>
+              </div>
+              <div class="metric-track"><div class="metric-fill" id="metricSpeedFill" style="width:94%;"></div></div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-header">
+                <span>🛑 Smooth Braking & Acceleration</span>
+                <span id="metricBrakingVal">96%</span>
+              </div>
+              <div class="metric-track"><div class="metric-fill" id="metricBrakingFill" style="width:96%;"></div></div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-header">
+                <span>🚗 Seat-belt / Riding Gear Compliance</span>
+                <span id="metricSeatbeltVal">100%</span>
+              </div>
+              <div class="metric-track"><div class="metric-fill" id="metricSeatbeltFill" style="width:100%;"></div></div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-header">
+                <span>📅 Safe-Trip Consistency</span>
+                <span id="metricConsistencyVal">90%</span>
+              </div>
+              <div class="metric-track"><div class="metric-fill" id="metricConsistencyFill" style="width:90%;"></div></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Positive Patterns Feed & Streaks -->
+        <div class="glass-card">
+          <div class="card-title"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--cyber-teal);"></i> Positive Patterns Log</div>
+          <div class="card-subtitle">Encouraging habit formation through positive reinforcement</div>
+
+          <div class="pattern-feed-list" id="recentPatternsFeed">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border-color); margin:1.5rem 0;">
+
+          <!-- Safety Streaks System Card -->
+          <div style="background:rgba(249,115,22,0.1); border:1px solid #f97316; padding:1.25rem; border-radius:var(--radius-md);">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap:0.75rem;">
+                <i class="fa-solid fa-fire" style="font-size:2rem; color:#f97316;"></i>
+                <div>
+                  <div style="font-size:1.1rem; font-weight:800; color:#fff;">14-Day Safe Driving Streak 🔥</div>
+                  <div style="font-size:0.8rem; color:var(--text-muted);">You've chosen safer driving 14 days in a row.</div>
+                </div>
+              </div>
+              <span style="font-weight:900; font-size:1.4rem; color:#f97316;">+50 PTS</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-top:1rem; font-size:0.78rem; font-weight:700;">
+              <span>1 DAY</span>
+              <span>3 DAYS</span>
+              <span>7 DAYS</span>
+              <span style="color:#f97316;">14 DAYS</span>
+              <span>30 DAYS</span>
+            </div>
+
+            <div style="margin-top:0.8rem; font-size:0.78rem; color:var(--text-muted); text-align:center; background:rgba(0,0,0,0.3); padding:0.4rem; border-radius:6px;">
+              💡 Non-punitive design: If a streak breaks, you see: <em>"Streak reset. Start again today."</em>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 3: GAMIFICATION & REWARDS MARKETPLACE -->
+    <div id="tabRewards" class="tab-content">
+      
+      <!-- Wallet Points Banner -->
+      <div class="points-banner mb-4" style="margin-bottom:1.5rem;">
+        <div class="points-balance-display">
+          <i class="fa-solid fa-coins coin-icon"></i>
+          <div>
+            <div style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">REDEEMABLE REWARD BALANCE</div>
+            <div class="points-val">1,850 PTS</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <span style="background:rgba(255,255,255,0.1); padding:0.4rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:600;">+10 Helmet</span>
+          <span style="background:rgba(255,255,255,0.1); padding:0.4rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:600;">+10 Phone Free</span>
+          <span style="background:rgba(255,255,255,0.1); padding:0.4rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:600;">+10 Safe Speed</span>
+          <span style="background:rgba(245,158,11,0.2); color:var(--amber-gold); padding:0.4rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:700;">+50 7-Day Streak</span>
+        </div>
+      </div>
+
+      <div class="grid-3" id="rewardsGrid">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Redemption History -->
+      <div class="glass-card" style="margin-top:1.5rem;">
+        <div class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--cyber-teal);"></i> Your Claimed Digital Vouchers</div>
+        <div class="pattern-feed-list" id="redemptionHistoryList">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 4: DEPARTMENTS & FRIEND SQUADS -->
+    <div id="tabSocial" class="tab-content">
+      <div class="grid-2">
+        
+        <!-- Departmental Competition Leaderboard -->
+        <div class="glass-card">
+          <div class="card-title"><i class="fa-solid fa-ranking-star" style="color:var(--amber-gold);"></i> Department Safe Campus Leaderboard</div>
+          <div class="card-subtitle">Ranked by percentage of safe trips (not total volume)</div>
+
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Department</th>
+                <th>Safety Benchmark</th>
+                <th>Trips</th>
+              </tr>
+            </thead>
+            <tbody id="deptLeaderboardBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+
+          <hr style="border:none; border-top:1px solid var(--border-color); margin:1.25rem 0;">
+
+          <div class="card-title" style="font-size:1rem;"><i class="fa-solid fa-building-columns" style="color:var(--electric-purple);"></i> Inter-College Campus Rivalry</div>
+          <div style="display:flex; flex-direction:column; gap:0.75rem;" id="collegeRivalryContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Friend Squad Accountability -->
+        <div class="glass-card">
+          <div class="card-title"><i class="fa-solid fa-users-rectangle" style="color:var(--cyber-teal);"></i> Friend Squad Accountability</div>
+          <div class="card-subtitle">Small group goal of 3–5 friends driving safely together</div>
+
+          <div class="squad-progress-card">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span id="squadGoalTitle" style="font-weight:800; font-size:1.1rem; color:#fff;">The Safe Cruisers 🛵</span>
+              <span style="font-size:0.8rem; background:rgba(6,182,212,0.2); color:var(--cyber-teal); padding:0.3rem 0.7rem; border-radius:12px; font-weight:700;">ACTIVE SQUAD</span>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700; margin-bottom:0.4rem;">
+                <span>Weekly Goal: 50 Safe Trips</span>
+                <span id="squadGoalProgressText" style="color:var(--primary-emerald);">42 / 50 Completed</span>
+              </div>
+              <div class="metric-track" style="height:12px;"><div class="metric-fill" id="squadGoalProgressBar" style="width:84%;"></div></div>
+            </div>
+
+            <!-- Members List -->
+            <div style="margin-top:0.5rem;" id="squadMembersList">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Positive Reinforcement Action -->
+            <div style="margin-top:0.5rem; display:flex; gap:0.5rem;">
+              <button class="control-btn btn-start-trip" style="padding:0.6rem 1rem; font-size:0.85rem;" onclick="window.social.sendHighFive()">
+                <i class="fa-solid fa-hand-holding-hand"></i> Send Squad High-Five ✋
+              </button>
+            </div>
+
+            <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.5rem;" id="squadEncouragementLogs">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 5: COLLEGE RECOGNITION & NOTICE BOARD -->
+    <div id="tabRecognition" class="tab-content">
+      <div class="notice-board-simulator">
+        <div class="notice-board-header">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <i class="fa-solid fa-chalkboard-user" style="font-size:1.8rem; color:var(--electric-purple);"></i>
+            <div>
+              <div style="font-weight:900; font-size:1.25rem; color:#fff;">APEX UNIVERSITY DIGITAL NOTICE BOARD</div>
+              <div style="font-size:0.8rem; color:var(--text-muted);">Official Campus Safety Honor Roll — Monthly Recognition</div>
+            </div>
+          </div>
+          <span class="notice-badge">LIVE CAMPUS SCREEN</span>
+        </div>
+
+        <div class="honor-grid">
+          <div class="honor-card">
+            <div class="honor-icon">🥇</div>
+            <div class="honor-role">Safe Driver of the Month</div>
+            <div class="honor-name" id="honorDriverName">Sarah Lin</div>
+            <div style="font-size:0.78rem; color:var(--primary-emerald); font-weight:700; margin-top:0.2rem;" id="honorDriverDept">CSE • Score 99</div>
+          </div>
+
+          <div class="honor-card">
+            <div class="honor-icon">🏆</div>
+            <div class="honor-role">Safest Department</div>
+            <div class="honor-name" id="honorDeptName">CSE Department</div>
+            <div style="font-size:0.78rem; color:var(--cyber-teal); font-weight:700; margin-top:0.2rem;">91% Safe Trips</div>
+          </div>
+
+          <div class="honor-card">
+            <div class="honor-icon">🚦</div>
+            <div class="honor-role">Safest Campus Zone</div>
+            <div class="honor-name" id="honorCampusName">Apex University</div>
+            <div style="font-size:0.78rem; color:var(--amber-gold); font-weight:700; margin-top:0.2rem;">89% Overall Safety</div>
+          </div>
+
+          <div class="honor-card">
+            <div class="honor-icon">⭐</div>
+            <div class="honor-role">Most Improved Driver</div>
+            <div class="honor-name" id="honorImprovedName">Marcus Vance</div>
+            <div style="font-size:0.78rem; color:var(--electric-purple); font-weight:700; margin-top:0.2rem;">+18 Pts Score Jump</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem; background:rgba(30,41,59,0.5); border:1px solid var(--border-color); padding:1rem; border-radius:var(--radius-md); text-align:center; font-size:0.85rem; color:var(--text-muted);">
+          ✨ Social Recognition creates positive status around responsible driving behavior instead of rewarding risk-taking.
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COM-B MODEL & 12-WEEK PILOT KPIS -->
+    <div id="tabAnalytics" class="tab-content">
+      <div class="grid-2 mb-4" style="margin-bottom:1.5rem;">
+        
+        <!-- COM-B Matrix Card -->
+        <div class="glass-card">
+          <div class="card-title"><i class="fa-solid fa-brain" style="color:var(--cyber-teal);"></i> COM-B Behaviour-Change Framework</div>
+          <div class="card-subtitle">Systematic model transforming peer influence & overconfidence into safe habits</div>
+
+          <div class="comb-matrix" id="combMatrixContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- 12-Week Pilot Plan -->
+        <div class="glass-card">
+          <div class="card-title"><i class="fa-solid fa-calendar-check" style="color:var(--primary-emerald);"></i> 12-Week Campus Pilot Timeline</div>
+          <div class="card-subtitle">4-Phase rollout targeting 200–500 students in 2-3km campus zone</div>
+
+          <div class="pilot-timeline" id="pilotTimelineContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Measurement KPI Bar Chart -->
+      <div class="glass-card">
+        <div class="card-title"><i class="fa-solid fa-chart-column" style="color:var(--amber-gold);"></i> Measurement Framework & Actual Behavior KPIs</div>
+        <div class="card-subtitle">Measuring actual driving behavior change over 12 weeks</div>
+
+        <div style="width:100%; overflow-x:auto;">
+          <canvas id="kpiChartCanvas" height="300"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: CAMPUS ADMIN & SCALABILITY -->
+    <div id="tabAdmin" class="tab-content">
+      <div class="grid-2">
+        
+        <!-- Multi-Campus Tenant Switcher -->
+        <div class="glass-card">
+          <div class="card-title"><i class="fa-solid fa-network-wired" style="color:var(--cyber-teal);"></i> Multi-Campus Scalability Platform</div>
+          <div class="card-subtitle">Common national platform customizable per college</div>
+
+          <div style="display:flex; flex-direction:column; gap:0.85rem;" id="adminCampusList">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Local High-Risk Zones Config -->
+        <div class="glass-card">
+          <div class="card-title"><i class="fa-solid fa-map-location-dot" style="color:var(--amber-gold);"></i> Local Campus High-Risk Zones</div>
+          <div class="card-subtitle">Geofenced speed hazard zones triggering smart nudges</div>
+
+          <div style="display:flex; flex-direction:column; gap:0.75rem;" id="adminRiskZonesList">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div style="display:flex; gap:0.5rem; margin-top:1.25rem;">
+            <input type="text" id="newRiskZoneInput" placeholder="Add new campus zone (e.g. West Gate Curve)..." style="flex:1; background:rgba(30,41,59,0.8); border:1px solid var(--border-color); color:#fff; padding:0.6rem 0.9rem; border-radius:var(--radius-md); font-family:inherit;">
+            <button class="btn-redeem" onclick="window.adminPortal.addRiskZone()">Add Zone</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QR Code Redemption Modal -->
+  <div id="qrModalOverlay" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close-btn" onclick="window.closeModal('qrModalOverlay')"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div style="text-align:center;">
+        <div style="font-size:2.5rem; color:var(--primary-emerald); margin-bottom:0.5rem;"><i class="fa-solid fa-circle-check"></i></div>
+        <div style="font-weight:900; font-size:1.3rem; color:#fff;" id="qrModalTitle">Voucher Claimed!</div>
+        <div style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;" id="qrModalPartner">Student Union Dining</div>
+
+        <div class="qr-code-box">
+          <div class="qr-placeholder"></div>
+        </div>
+
+        <div style="font-family:monospace; font-weight:900; font-size:1.4rem; color:var(--cyber-teal); letter-spacing:2px;" id="qrModalCode">
+          DW-892145
+        </div>
+
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.8rem;">
+          Show this QR code at campus outlets or partner stores to redeem your reward pass.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Application Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/tripSimulator.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
